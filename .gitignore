@@ -1,0 +1,51 @@
+# Node dependencies
+node_modules/
+**/node_modules/
+
+# Environment files / Secret variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+**/.env
+**/.env*.local
+
+# Build outputs
+dist/
+build/
+**/dist/
+**/build/
+
+# Vite Caches
+.vite/
+**/.vite/
+
+# IDE / Editor folders
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# OS Files
+.DS_Store
+Thumbs.db
+thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Logs and Caches
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.npm/
+.eslintcache
+
+# Testing coverage
+coverage/
+.nyc_output/
