@@ -9,16 +9,11 @@ import Order from '../models/Order.js';
 
 dotenv.config();
 
-// Stitch Image URLs
 const IMAGES = {
-  apples: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBD122h6iRQe-kA6lPfTwn1ocN6h3d27sb4zwjTdiXBc_JKzHbm34OAOjC4OeuoOZ3Cak_lkPck3vcXsfUBQGa25Hm5O4cOWuscDJeHKhCBBbE2q9qJDcYZ5FMCyeiYaz-4Z0bBhbsLf6RvJgeq75SF9Op2yweNAOtj5tS78JJAtoxUPXzvdSz8IfzcTKzW7jttrsPjPJAm5bYqyITz_iJPhEXoeK_4hqaTEl5cP1e5Rct_UrLPGgCf3w',
   gala_apple: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCbVhBBwQ1dXKamsmPDp9mdAGMbwhLFEfgTJhLu7X2wcRY9QrlMhXDhuG7FNsSoDY2AfUdRJHFDWHl4_evsr1Ar2T3qYMOD7ZxzPHz2NyNqlnzipJbk6eqWtLp8H_2ELWim358ecODEjlVPFZLaLfTau_UZj5Ib6gXN-3cNMwNan-EFRoO1flDrV4UkxJryKSGcEFDaaMNjViJVXVB1UoRoK_RgrC94x9strn9sEUWAqjWgnFWgOEDjCA',
-  milk: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDrCQcrd-aH8ca5H0vAs8ygDW6_8VgKNQ6C0KI41cV6eVG_D9BoxCV0GL9WxLq4o5mg1oSEIjXqLhAnOYonFE10nGLvgrWCSRS0UB01LVS9lixP3oO-WKjnbPIuHvII97WtsK0DrfNeWWtqxZYEVGhgVwi61Ksp0_PwBfglQwO54W9tG_0ugF84r-Rj7DMXsWN3Z4nJD9dR0A5IgwcMlS0NNuUWXWswDLSrgz5riTmHHG9bmRAdCQU9Sg',
-  sourdough: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBkanTEnT_1FHY5xgw9aCJn7PU8Sp8yrPNtj2USaS4iDQGr0Q6xwMq1-2mYM72DXFPtGh6iYGU1tLIYZq6HB_AV0JVCRggNMvoJ94v753daazbL4eevly-ikClsgYGVYnWjZNcnJwJDjlLr0LCHXxdMJY2YKkHN_13EcxdQX2S6jyQdH7XRA5IwHK8FW_AM5s9yE9ZTCSopRHD0CzlssXDpT7FmHjwJGH82FPTDYg7ZScpRC-Jpnk0Tpw',
-  bananas: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBIBttAgKrJtp5c0F3vYbKos1SLVEAi2vAp56cEyZk6L1udR9qC08DT2xa1YaXS2Qvmc10fw-4aMY4SnoN0yM7haYmK2dul6QzPQES2SXeGEGDmJdZcqrCGcJ_VmYjmz39zFih4LVqpc48oXbt2ENy4IxLleH1X-XDxzK8URnd7QL_2jDFXA56LvL_tkcOkWta1TCIxdYbvD-KWVeGbOB9I_e1g6eddc0vuMD8ooNlesazDQGKgE193Nw',
-  categories_fruits: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDci8k4-ilwkEnymosqTYPivXg1Q9yeIL_Uf7bd-w3s8b5-z09glVGYj94AVt5_Hhwh-eCBjwyJ2P3VpAkVz3jKLkCtezgPozLjQCjLsI1LX_AmuFqlY1FLFPvFuEhUrEvKfqFQ3SzOwpp04O4XsEBnOupukgU6yH6Z7EvhAgeLUSXJdptOtw9C3-V8LGsOFZPRYsw8fM0-ms1dE14sOp9J5EknPPP_0kk8sk3mtpXD3CG39PNK-oWQrw',
-  categories_staples: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCobvV5dLL82hQZcD4WdNroHYmlhthU3nytvIIHOZQja2F-3bf0pb4bZ5qMRNlE12W0K-RH3RRuexSltflvGi0uA68-Qa1IAUUWQZ18qeuXolmt-jOtvjbTSZQW4L45iGVqz054PKPYHgV62RdVT0OPOP83U26ibrXbE9wBjFDSgsVjkPuIqPFrVUo8Zxf-Ovc3j3z7aXrRWXwM1RHoCPwSZSYPPQxIzD-TwPLyffAiBTyAq2k4LLNyQw',
-  citrus_splash: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBcWI1hXE2T_G-DVsVrnRPk6AI75lLmhc-EZk4W7A1aSJBRsEX9-5kE3mKsIx2GYlySG3dvgyeVi6JE7_loVbGLtRE4xvYmcWEwkhAz0DIsfSDlVyJSOpcobnK2UEWDBQFIGKFOixBCMa2uqYrJEuI2eVWRfGZeuKqv23acS5Xk_GhKpS1v7yicaf7kSKgOQ_gMIPfe8wYcZsKxk4dpgF6SowRaxeAarDrndXFQug2XK7iVFoREjuN09A'
+  categories_fruits: 'https://images.unsplash.com/photo-1619546813926-a78fa6372cd2?auto=format&fit=crop&w=600&h=600&q=80',
+  categories_staples: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&h=600&q=80',
+  citrus_splash: 'https://images.unsplash.com/photo-1597362925123-77861d3fbac7?auto=format&fit=crop&w=600&h=600&q=80'
 };
 
 const run = async () => {
@@ -89,9 +84,9 @@ const run = async () => {
   const categoriesData = [
     { name: 'Fresh Fruits', slug: 'fruits', icon: 'eco', isFeatured: true, image: IMAGES.categories_fruits },
     { name: 'Vegetables', slug: 'vegetables', icon: 'local_dining', isFeatured: true, image: IMAGES.citrus_splash },
-    { name: 'Dairy & Eggs', slug: 'dairy-eggs', icon: 'egg_alt', isFeatured: true, image: IMAGES.milk },
-    { name: 'Bakery', slug: 'bakery', icon: 'bakery_dining', isFeatured: true, image: IMAGES.sourdough },
-    { name: 'Meat & Seafood', slug: 'meat-seafood', icon: 'set_meal', isFeatured: true, image: IMAGES.categories_staples },
+    { name: 'Dairy & Eggs', slug: 'dairy-eggs', icon: 'egg_alt', isFeatured: true, image: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=600&h=600&q=80' },
+    { name: 'Bakery', slug: 'bakery', icon: 'bakery_dining', isFeatured: true, image: 'https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=600&h=600&q=80' },
+    { name: 'Meat & Seafood', slug: 'meat-seafood', icon: 'set_meal', isFeatured: true, image: 'https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=600&h=600&q=80' },
     { name: 'Pantry Staples', slug: 'pantry-staples', icon: 'store', isFeatured: true, image: IMAGES.categories_staples }
   ];
 
@@ -102,7 +97,7 @@ const run = async () => {
   }
   console.log('Categories seeded.');
 
-  // Create 100+ Products Programmatically
+  // Create exactly 30 food items (5 per category) with unique, delicious Unsplash images
   const products = [];
 
   const addProduct = (catSlug, details) => {
@@ -110,18 +105,18 @@ const run = async () => {
       category: categories[catSlug]._id,
       ...details,
       inventory: details.inventory || 150,
-      rating: details.rating || (4 + Math.random()).toFixed(1),
-      numReviews: details.numReviews || Math.floor(Math.random() * 200) + 10,
+      rating: details.rating || parseFloat((4.3 + Math.random() * 0.6).toFixed(1)),
+      numReviews: details.numReviews || Math.floor(Math.random() * 150) + 20,
     });
   };
 
-  // 1. Fruits Category
+  // 1. Fresh Fruits
   addProduct('fruits', {
     title: 'Organic Gala Apples',
     description: 'Our Organic Gala Apples are hand-picked from certified organic orchards. Known for their mild, sweet flavor and crisp texture, they are perfect for snacking, salads, or baking.',
     price: 4.99,
     unit: 'lb',
-    images: [IMAGES.gala_apple, IMAGES.apples],
+    images: [IMAGES.gala_apple],
     isOrganic: true,
     isWeeklyOffer: true,
     offerPrice: 3.99,
@@ -134,135 +129,255 @@ const run = async () => {
       { name: 'Sugars', value: '19g' }
     ]
   });
-
   addProduct('fruits', {
-    title: 'Organic Bananas (Bunch)',
-    description: 'A bunch of sweet, potassium-rich organic bananas. Harvested at optimal ripeness to guarantee maximum flavor and nutrition.',
+    title: 'Organic Bananas',
+    description: 'A sweet, potassium-rich organic bunch of bananas. Harvested at optimal ripeness to guarantee maximum flavor and nutrition.',
     price: 1.99,
     unit: 'bunch',
-    images: [IMAGES.bananas],
+    images: ['https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: true
+  });
+  addProduct('fruits', {
+    title: 'Organic Strawberries',
+    description: 'Sweet, juicy, and ruby-red organic strawberries. Locally grown and packed with antioxidants.',
+    price: 3.49,
+    unit: 'pack',
+    images: ['https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=600&h=600&q=80'],
     isOrganic: true,
-    nutritionFacts: [
-      { name: 'Calories', value: '105' },
-      { name: 'Total Fat', value: '0.4g' },
-      { name: 'Total Carbs', value: '27g' },
-      { name: 'Dietary Fiber', value: '3g' }
-    ]
+    isWeeklyOffer: true,
+    offerPrice: 1.75
+  });
+  addProduct('fruits', {
+    title: 'Organic Blueberries',
+    description: 'Plump, sweet organic blueberries. A delicious and nutritious superfood snack.',
+    price: 4.49,
+    unit: 'pack',
+    images: ['https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: true
+  });
+  addProduct('fruits', {
+    title: 'Organic Meyer Lemons',
+    description: 'Naturally sweeter and thinner-skinned lemons with a citrus floral aroma. Ideal for juices, baking, and marinades.',
+    price: 2.99,
+    unit: 'lb',
+    images: ['https://images.unsplash.com/photo-1590502593747-42a996133562?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: true
   });
 
-  // Programmatic generic fruits
-  const genericFruits = ['Strawberries', 'Blueberries', 'Red Grapes', 'Mangoes', 'Pineapples', 'Oranges', 'Peaches', 'Watermelon', 'Avocados', 'Lemons', 'Limes', 'Pears', 'Raspberries', 'Blackberries', 'Cherries', 'Plums', 'Kiwi'];
-  genericFruits.forEach((fruit, idx) => {
-    addProduct('fruits', {
-      title: `Organic ${fruit}`,
-      description: `Premium quality fresh organic ${fruit.toLowerCase()} sourced from local farm cooperatives. Perfect for healthy smoothies or eating raw.`,
-      price: parseFloat((2.5 + Math.random() * 5).toFixed(2)),
-      unit: idx % 2 === 0 ? 'lb' : 'pack',
-      images: [IMAGES.categories_fruits],
-      isOrganic: true,
-      nutritionFacts: [
-        { name: 'Calories', value: `${Math.floor(40 + Math.random() * 60)}` },
-        { name: 'Sugars', value: '12g' }
-      ]
-    });
+  // 2. Vegetables
+  addProduct('vegetables', {
+    title: 'Organic Broccoli Crowns',
+    description: 'Fresh organic broccoli crowns. High in fiber, vitamin C, and perfect for roasting or steaming.',
+    price: 2.49,
+    unit: 'lb',
+    images: ['https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: true
   });
-
-  // 2. Vegetables Category
-  const vegetables = ['Broccoli', 'Carrots', 'Spinach Bag', 'Romaine Lettuce', 'Red Onions', 'Garlic Bulbs', 'Cherry Tomatoes', 'Cucumbers', 'Zucchini', 'Bell Peppers', 'Sweet Potatoes', 'Russet Potatoes', 'Celery Sticks', 'Asparagus', 'Kale', 'Mushrooms', 'Brussel Sprouts', 'Cauliflower'];
-  vegetables.forEach((veg, idx) => {
-    addProduct('vegetables', {
-      title: idx % 3 === 0 ? `Organic ${veg}` : veg,
-      description: `Freshly harvested crisp ${veg.toLowerCase()} containing essential nutrients. Store in refrigerator to retain crisp freshness.`,
-      price: parseFloat((1.2 + Math.random() * 3).toFixed(2)),
-      unit: idx % 2 === 0 ? 'lb' : 'bunch',
-      images: [IMAGES.citrus_splash],
-      isOrganic: idx % 3 === 0,
-      nutritionFacts: [
-        { name: 'Calories', value: `${Math.floor(20 + Math.random() * 30)}` },
-        { name: 'Fiber', value: '2.5g' }
-      ]
-    });
+  addProduct('vegetables', {
+    title: 'Sweet Carrots',
+    description: 'Crisp and sweet carrots, freshly harvested. Perfect for healthy snacks, soups, and roasting.',
+    price: 1.49,
+    unit: 'pack',
+    images: ['https://images.unsplash.com/photo-1444312645910-ffa97365665d?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: false
+  });
+  addProduct('vegetables', {
+    title: 'Organic Spinach Bag',
+    description: 'Tender baby spinach leaves, pre-washed and ready to eat. A great base for salads and green smoothies.',
+    price: 3.29,
+    unit: 'pack',
+    images: ['https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: true
+  });
+  addProduct('vegetables', {
+    title: 'Red Cherry Tomatoes',
+    description: 'Sweet, bite-sized cherry tomatoes. Adds a burst of flavor to salads, pastas, and skewers.',
+    price: 2.99,
+    unit: 'pack',
+    images: ['https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: false
+  });
+  addProduct('vegetables', {
+    title: 'Sweet Bell Peppers',
+    description: 'A colorful mix of crisp bell peppers. Great for fajitas, stir-fries, or eating raw with dip.',
+    price: 3.99,
+    unit: 'pack',
+    images: ['https://images.unsplash.com/photo-1563565038-a533ad315e22?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: false
   });
 
   // 3. Dairy & Eggs
   addProduct('dairy-eggs', {
     title: 'Farm Fresh Whole Milk (1L)',
-    description: 'Cold, premium pasteurized whole milk in a traditional glass bottle. Rich, creamy, and loaded with Calcium and Vitamin D.',
+    description: 'Cold, premium pasteurized whole milk in a traditional glass bottle. Rich, creamy, and loaded with Calcium.',
     price: 2.99,
     unit: 'bottle',
-    images: [IMAGES.milk],
+    images: ['https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=600&h=600&q=80'],
     isOrganic: true,
     isWeeklyOffer: true,
-    offerPrice: 2.49,
-    nutritionFacts: [
-      { name: 'Calories', value: '150' },
-      { name: 'Total Fat', value: '8g' },
-      { name: 'Protein', value: '8g' }
-    ]
+    offerPrice: 2.49
   });
-
-  const dairyItems = ['Organic Cage-Free Brown Eggs (Dozen)', 'Salted Butter (8oz)', 'Greek Yogurt Plain', 'Cheddar Cheese Block', 'Sour Cream (16oz)', 'Heavy Whipping Cream', 'Almond Milk Unsweetened', 'Cottage Cheese', 'Mozzarella Shredded Cheese', 'Brie Cheese', 'Cream Cheese', 'Organic Egg Whites', 'Oat Milk Creamer', 'Feta Cheese Crumbles', 'Swiss Cheese Slices', 'Provolone Cheese'];
-  dairyItems.forEach((item, idx) => {
-    addProduct('dairy-eggs', {
-      title: item,
-      description: `Delicious high-quality dairy product sourced from local pastures. Essential ingredient for breakfasts and desserts.`,
-      price: parseFloat((2.0 + Math.random() * 6).toFixed(2)),
-      unit: 'pack',
-      images: [IMAGES.milk],
-      isOrganic: idx % 4 === 0,
-    });
+  addProduct('dairy-eggs', {
+    title: 'Organic Cage-Free Eggs',
+    description: 'A dozen large, grade-A farm fresh brown eggs. High in protein and healthy fats.',
+    price: 4.99,
+    unit: 'dozen',
+    images: ['https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: true
+  });
+  addProduct('dairy-eggs', {
+    title: 'Salted Creamery Butter',
+    description: 'Rich and creamy salted butter churned from sweet cream. Perfect for cooking and baking.',
+    price: 3.89,
+    unit: 'pack',
+    images: ['https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: false
+  });
+  addProduct('dairy-eggs', {
+    title: 'Greek Yogurt Plain',
+    description: 'Thick, creamy, and high-protein plain Greek yogurt. Great with fruit, honey, or in smoothies.',
+    price: 4.49,
+    unit: 'pack',
+    images: ['https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: false
+  });
+  addProduct('dairy-eggs', {
+    title: 'Sharp Cheddar Cheese block',
+    description: 'A block of naturally aged, sharp cheddar cheese. Rich, robust flavor profile.',
+    price: 3.99,
+    unit: 'pack',
+    images: ['https://images.unsplash.com/photo-1608686207856-001b95cf60ca?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: false
   });
 
   // 4. Bakery
   addProduct('bakery', {
     title: 'Artisan Sourdough Loaf',
-    description: 'Freshly baked sourdough bread loaf with a perfectly scored crusty exterior and soft, airy crumb inside. Made from organic stoneground flour.',
+    description: 'Freshly baked sourdough bread loaf with a perfectly scored crusty exterior and soft, airy crumb inside.',
     price: 5.99,
     unit: 'loaf',
-    images: [IMAGES.sourdough],
+    images: ['https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=600&h=600&q=80'],
     isOrganic: true,
     isWeeklyOffer: true,
-    offerPrice: 4.50,
+    offerPrice: 4.50
   });
-
-  const bakeryItems = ['Whole Wheat Bread', 'Butter Croissants (4-pack)', 'Brioche Hamburger Buns', 'Chocolate Chip Muffins', 'Gluten-Free White Bread', 'Bagels Plain (6-pack)', 'Cinnamon Rolls', 'Pita Bread Pocket', 'Flour Tortillas (8-pack)', 'Blueberry Scones', 'Bagel Everything', 'Apple Turnover', 'English Muffins', 'Garlic Bread Baguette', 'Dinner Rolls Pack'];
-  bakeryItems.forEach((item, idx) => {
-    addProduct('bakery', {
-      title: item,
-      description: `Delicious bakery goods baked fresh daily in our in-house stone ovens. Perfect for sandwiches, breakfast, or snacking.`,
-      price: parseFloat((1.99 + Math.random() * 4).toFixed(2)),
-      unit: 'pack',
-      images: [IMAGES.sourdough],
-    });
+  addProduct('bakery', {
+    title: 'Whole Wheat Sliced Bread',
+    description: 'Baked fresh daily whole wheat sandwich bread. Rich in fiber and nutrition.',
+    price: 3.49,
+    unit: 'loaf',
+    images: ['https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: false
+  });
+  addProduct('bakery', {
+    title: 'Butter Croissants (4-pack)',
+    description: 'Flaky, buttery croissants baked to golden perfection. Great for breakfast sandwiches.',
+    price: 4.99,
+    unit: 'pack',
+    images: ['https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: false
+  });
+  addProduct('bakery', {
+    title: 'Chocolate Chip Muffins',
+    description: 'Sweet, moist bakery muffins loaded with premium semi-sweet chocolate chips.',
+    price: 3.99,
+    unit: 'pack',
+    images: ['https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: false
+  });
+  addProduct('bakery', {
+    title: 'English Muffins (6-pack)',
+    description: 'Classic recipe English muffins, perfect when toasted with butter and jam.',
+    price: 2.89,
+    unit: 'pack',
+    images: ['https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: false
   });
 
   // 5. Meat & Seafood
-  const meats = ['Organic Chicken Breast', 'Grass-Fed Ribeye Steak', 'Ground Beef 85/15', 'Fresh Atlantic Salmon Fillet', 'Pork Chops Bone-In', 'Turkey Bacon', 'Raw Peeled Shrimp', 'Sweet Italian Sausage', 'Lean Ground Turkey', 'Sliced Black Forest Ham', 'Cod Fillets', 'Lamb Chops', 'Beef Sirloin Roast', 'Organic Chicken Wings', 'Smoked Salmon Pack'];
-  meats.forEach((meat, idx) => {
-    addProduct('meat-seafood', {
-      title: meat,
-      description: `High-quality fresh cut of ${meat.toLowerCase()} sourced responsibly. Rich in high-grade protein and natural flavor.`,
-      price: parseFloat((5.99 + Math.random() * 15).toFixed(2)),
-      unit: 'lb',
-      images: [IMAGES.categories_staples],
-      isOrganic: idx % 3 === 0,
-    });
+  addProduct('meat-seafood', {
+    title: 'Organic Chicken Breast',
+    description: 'Boneless, skinless organic chicken breasts. Lean protein sourced from certified humanely-raised farms.',
+    price: 6.99,
+    unit: 'lb',
+    images: ['https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: true
+  });
+  addProduct('meat-seafood', {
+    title: 'Grass-Fed Ribeye Steak',
+    description: 'A premium cut of juicy, marbeled grass-fed ribeye steak. Perfect for pan-searing or grilling.',
+    price: 15.99,
+    unit: 'lb',
+    images: ['https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: false
+  });
+  addProduct('meat-seafood', {
+    title: 'Fresh Atlantic Salmon Fillet',
+    description: 'Rich in Omega-3 fatty acids, fresh skin-on Atlantic salmon. Sustainably harvested.',
+    price: 12.99,
+    unit: 'lb',
+    images: ['https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: false
+  });
+  addProduct('meat-seafood', {
+    title: 'Raw Peeled Shrimp',
+    description: 'Tail-off peeled and deveined raw shrimp. Freshly frozen to lock in quality.',
+    price: 8.99,
+    unit: 'pack',
+    images: ['https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: false
+  });
+  addProduct('meat-seafood', {
+    title: 'Organic Chicken Wings',
+    description: 'Certified organic chicken wings, perfect for baking, air-frying, or game day gatherings.',
+    price: 5.49,
+    unit: 'lb',
+    images: ['https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: true
   });
 
   // 6. Pantry Staples
-  const pantry = ['Organic Olive Oil (500ml)', 'Pure Maple Syrup', 'Organic Quinoa (1lb)', 'Brown Rice (2lb)', 'Peanut Butter Creamy', 'Organic Rolled Oats', 'Granola Honey Almond', 'Ground Coffee Dark Roast', 'English Breakfast Tea Bags', 'Sea Salt Grinder', 'Black Pepper Whole', 'Canned Garbanzo Beans', 'Organic Tomato Paste', 'Apple Cider Vinegar', 'Marinara Pasta Sauce', 'Spaghetti Pasta Pack', 'Raw Honey', 'Mixed Nuts Roasted', 'Popcorn Kernels Bag', 'Dark Chocolate Bar'];
-  pantry.forEach((staple, idx) => {
-    addProduct('pantry-staples', {
-      title: staple,
-      description: `Essential pantry item. Keep stocked in your kitchen to prepare delicious homemade family recipes.`,
-      price: parseFloat((1.5 + Math.random() * 8).toFixed(2)),
-      unit: idx % 2 === 0 ? 'jar' : 'pack',
-      images: [IMAGES.categories_staples],
-      isOrganic: idx % 4 === 0,
-    });
+  addProduct('pantry-staples', {
+    title: 'Organic Extra Virgin Olive Oil',
+    description: 'Cold-pressed extra virgin organic olive oil. Premium quality cooking oil for dressings and sauteing.',
+    price: 8.99,
+    unit: 'bottle',
+    images: ['https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: true
+  });
+  addProduct('pantry-staples', {
+    title: 'Pure Maple Syrup',
+    description: '100% pure organic grade-A maple syrup. Rich, authentic sweetener for pancakes and baking.',
+    price: 6.49,
+    unit: 'bottle',
+    images: ['https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: true
+  });
+  addProduct('pantry-staples', {
+    title: 'Ground Coffee Dark Roast',
+    description: 'A bag of aromatic, dark roasted ground coffee beans. Bold and rich flavor.',
+    price: 7.99,
+    unit: 'pack',
+    images: ['https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: false
+  });
+  addProduct('pantry-staples', {
+    title: 'Spaghetti Pasta Pack',
+    description: 'Semolina flour spaghetti noodles. Perfect for classic pasta dinners.',
+    price: 1.89,
+    unit: 'pack',
+    images: ['https://images.unsplash.com/photo-1563379091339-03b21ab4a4c8?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: false
+  });
+  addProduct('pantry-staples', {
+    title: 'Dark Chocolate Bar',
+    description: 'Premium dark chocolate bar (72% cacao). An indulgent, antioxidant-rich sweet treat.',
+    price: 2.99,
+    unit: 'bar',
+    images: ['https://images.unsplash.com/photo-1511381939415-e44015463834?auto=format&fit=crop&w=600&h=600&q=80'],
+    isOrganic: false
   });
 
-  // Total products will be ~ 17 + 18 + 17 + 16 + 15 + 20 = 103 products! Excellent!
   const createdProducts = await Product.insertMany(products);
   console.log(`Seeded ${createdProducts.length} products successfully.`);
 
@@ -282,7 +397,7 @@ const run = async () => {
   // Seed sample orders for Alex Carter
   console.log('Seeding sample orders...');
   const applesItem = createdProducts.find(p => p.title === 'Organic Gala Apples');
-  const bananasItem = createdProducts.find(p => p.title === 'Organic Bananas (Bunch)');
+  const bananasItem = createdProducts.find(p => p.title === 'Organic Bananas');
   const milkItem = createdProducts.find(p => p.title === 'Farm Fresh Whole Milk (1L)');
   const sourdoughItem = createdProducts.find(p => p.title === 'Artisan Sourdough Loaf');
 

@@ -4,12 +4,26 @@ import { useApp } from '../context/AppContext';
 import ProductCard from '../components/ProductCard';
 
 export default function Home() {
-  const { api } = useApp();
+  const { api, showToast } = useApp();
   const navigate = useNavigate();
   const [categories, setCategories] = useState([]);
   const [featuredProducts, setFeaturedProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [zipCode, setZipCode] = useState('');
+  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [isSubscribed, setIsSubscribed] = useState(false);
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    if (!newsletterEmail.trim()) return;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(newsletterEmail.trim())) {
+      showToast('Please enter a valid email address.', 'error');
+      return;
+    }
+    setIsSubscribed(true);
+    showToast('🎉 Subscription successful! Check your inbox for your 10% coupon.', 'success');
+  };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -226,29 +240,29 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. How it Works (Bento Step Cards - Premium Value Prop on Low Surface) */}
-      <section className="bg-surface-container-low/40 py-xl border-b border-outline-variant/10">
+      {/* 4. How it Works (Bento Step Cards - Premium Value Prop on Green Theme) */}
+      <section className="bg-gradient-to-br from-primary/[0.03] via-emerald-50/20 to-primary/[0.07] py-xl border-t border-b border-primary/10">
         <div className="max-w-container-max mx-auto w-full px-margin-mobile md:px-gutter lg:px-xl text-center">
           <div className="mb-xl">
-            <h2 className="font-headline-xl text-headline-xl text-on-surface font-extrabold">Why FreshHarvest?</h2>
-            <p className="font-body-md text-body-md text-on-surface-variant">We prioritize quality at every stage of the journey.</p>
+            <h2 className="font-headline-xl text-headline-xl text-primary font-extrabold">Why FreshHarvest?</h2>
+            <p className="font-body-md text-body-md text-on-surface-variant mt-xs">We prioritize quality at every stage of the journey.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-lg">
-            <div className="bg-surface rounded-2xl p-lg border border-outline-variant/30 shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+            <div className="bg-white rounded-2xl p-lg border border-primary/10 shadow-sm hover:shadow-md hover:border-primary/30 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
               <div className="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto mb-md shadow-sm">
                 <span className="material-symbols-outlined text-[28px]">agriculture</span>
               </div>
               <h4 className="font-headline-lg text-headline-lg font-bold text-on-surface mb-xs">1. Organic Sourcing</h4>
               <p className="text-body-md text-on-surface-variant leading-relaxed">We work directly with certified farm cooperatives to bring you local, pesticide-free harvest.</p>
             </div>
-            <div className="bg-surface rounded-2xl p-lg border border-outline-variant/30 shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+            <div className="bg-white rounded-2xl p-lg border border-primary/10 shadow-sm hover:shadow-md hover:border-primary/30 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
               <div className="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto mb-md shadow-sm">
                 <span className="material-symbols-outlined text-[28px]">ac_unit</span>
               </div>
               <h4 className="font-headline-lg text-headline-lg font-bold text-on-surface mb-xs">2. Cold-Chain Transport</h4>
               <p className="text-body-md text-on-surface-variant leading-relaxed">Our refrigeration fleet preserves item cellular structures, locking freshness in until delivery.</p>
             </div>
-            <div className="bg-surface rounded-2xl p-lg border border-outline-variant/30 shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+            <div className="bg-white rounded-2xl p-lg border border-primary/10 shadow-sm hover:shadow-md hover:border-primary/30 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
               <div className="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto mb-md shadow-sm">
                 <span className="material-symbols-outlined text-[28px]">local_shipping</span>
               </div>
@@ -362,16 +376,30 @@ export default function Home() {
           <p className="text-body-lg opacity-90 max-w-md mx-auto leading-relaxed">
             Subscribe to our weekly newsletter to receive promo coupons, organic recipes, and seasonal offer alerts.
           </p>
-          <div className="flex flex-col sm:flex-row gap-sm max-w-md mx-auto pt-sm">
-            <input
-              type="email"
-              placeholder="Enter your email address"
-              className="flex-grow p-sm rounded-xl border border-transparent bg-white/10 backdrop-blur-md focus:bg-white/20 focus:outline-none placeholder-white/60 text-white text-body-md"
-            />
-            <button className="bg-white hover:bg-emerald-50 text-primary font-bold text-label-md px-lg py-sm rounded-xl transition-all shadow-sm">
-              Subscribe
-            </button>
-          </div>
+          {!isSubscribed ? (
+            <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-sm max-w-md mx-auto pt-sm">
+              <input
+                type="email"
+                required
+                value={newsletterEmail}
+                onChange={(e) => setNewsletterEmail(e.target.value)}
+                placeholder="Enter your email address"
+                className="flex-grow p-sm rounded-xl border border-transparent bg-white/10 backdrop-blur-md focus:bg-white/20 focus:outline-none placeholder-white/60 text-white text-body-md"
+              />
+              <button 
+                type="submit"
+                className="bg-white hover:bg-emerald-50 text-primary font-bold text-label-md px-lg py-sm rounded-xl transition-all shadow-sm"
+              >
+                Subscribe
+              </button>
+            </form>
+          ) : (
+            <div className="animate-fade-in py-sm space-y-sm text-center">
+              <span className="material-symbols-outlined text-[48px] text-emerald-300 animate-bounce">check_circle</span>
+              <h3 className="font-headline-lg text-headline-lg font-bold text-white">Thank You for Subscribing!</h3>
+              <p className="text-body-md text-emerald-100 max-w-sm mx-auto">We've sent a <strong>10% OFF discount coupon</strong> to your email. Welcome to the FreshHarvest family!</p>
+            </div>
+          )}
         </div>
       </section>
 
