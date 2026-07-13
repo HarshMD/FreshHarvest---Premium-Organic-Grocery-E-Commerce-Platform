@@ -125,7 +125,7 @@ export default function Layout({ children }) {
             })}
           </nav>
 
-          <div className="flex items-center gap-md">
+          <div className="flex items-center gap-sm sm:gap-md">
             {/* Focus-expanding Search Bar */}
             <form onSubmit={handleSearchSubmit} className="relative hidden lg:block group">
               <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant z-10 transition-colors group-focus-within:text-primary">
@@ -188,7 +188,7 @@ export default function Layout({ children }) {
                   setIsRegisterMode(false);
                   setIsAuthOpen(true);
                 }}
-                className="bg-primary hover:bg-emerald-700 text-on-primary font-bold text-label-sm px-xl py-sm rounded-full shadow-sm hover:shadow-md active:scale-95 transition-all"
+                className="bg-primary hover:bg-emerald-700 text-on-primary font-bold text-label-sm px-md sm:px-xl py-sm rounded-full shadow-sm hover:shadow-md active:scale-95 transition-all"
               >
                 Login
               </button>
@@ -458,6 +458,25 @@ export default function Layout({ children }) {
               >
                 {isRegisterMode ? 'Sign Up' : 'Sign In'}
               </button>
+
+              {!isRegisterMode && (
+                <div 
+                  onClick={() => {
+                    setEmail('user@freshharvest.com');
+                    setPassword('password123');
+                  }}
+                  className="bg-primary/[0.05] border border-primary/15 rounded-xl p-sm text-center mt-md cursor-pointer hover:bg-primary/[0.08] transition-all select-none"
+                  title="Click to auto-fill demo credentials"
+                >
+                  <span className="text-[10px] font-extrabold text-primary uppercase tracking-wider block mb-xs">
+                    Demo Credentials (Click to Autofill)
+                  </span>
+                  <div className="text-body-sm text-on-surface-variant space-y-0.5">
+                    <p>Email: <strong className="text-on-surface font-semibold">user@freshharvest.com</strong></p>
+                    <p>Password: <strong className="text-on-surface font-semibold">password123</strong></p>
+                  </div>
+                </div>
+              )}
 
               <div className="text-center pt-sm">
                 <button

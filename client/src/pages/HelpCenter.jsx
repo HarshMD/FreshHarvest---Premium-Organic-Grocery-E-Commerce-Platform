@@ -213,7 +213,7 @@ export default function HelpCenter() {
           ) : (
             <div className="space-y-sm">
               {filteredFaqs.map((faq, idx) => (
-                <div key={faq._id} className="bg-white rounded-xl border border-outline-variant/30 overflow-hidden shadow-sm">
+                <div key={faq._id || idx} className="bg-white rounded-xl border border-outline-variant/30 overflow-hidden shadow-sm">
                   <button 
                     onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
                     className="w-full flex items-center justify-between p-md text-left hover:bg-surface-container-low/40 transition-colors font-bold"

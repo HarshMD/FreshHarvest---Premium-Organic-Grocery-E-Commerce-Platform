@@ -18,17 +18,6 @@ export default function Profile() {
 
   const navigate = useNavigate();
 
-  // Redirect if unauthenticated
-  if (!token) {
-    return (
-      <div className="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-gutter lg:px-xl py-lg flex flex-col items-center justify-center gap-md">
-        <span className="material-symbols-outlined text-[64px] text-outline-variant">lock</span>
-        <h2 className="text-headline-lg font-bold">Please Log In</h2>
-        <p className="text-on-surface-variant">Log in to view and manage your profile details.</p>
-      </div>
-    );
-  }
-
   // Active Profile Section Tab: 'profile' | 'orders' | 'addresses' | 'payments'
   const [activeTab, setActiveTab] = useState('profile');
   const [orders, setOrders] = useState([]);
@@ -73,6 +62,17 @@ export default function Profile() {
       fetchOrderHistory();
     }
   }, [activeTab]);
+
+  // Redirect if unauthenticated (Placed after hook declarations to follow Rules of Hooks)
+  if (!token) {
+    return (
+      <div className="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-gutter lg:px-xl py-lg flex flex-col items-center justify-center gap-md">
+        <span className="material-symbols-outlined text-[64px] text-outline-variant">lock</span>
+        <h2 className="text-headline-lg font-bold">Please Log In</h2>
+        <p className="text-on-surface-variant">Log in to view and manage your profile details.</p>
+      </div>
+    );
+  }
 
   const fetchOrderHistory = async () => {
     setLoadingOrders(true);
